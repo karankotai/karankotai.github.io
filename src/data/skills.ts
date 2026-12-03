@@ -79,4 +79,15 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Git' },
     ],
   },
+  {
+    category: 'Soft Skills',
+    skills: [
+      { name: 'Ownership & Autonomy' },
+      { name: 'Communication' },
+      { name: 'Collaboration' },
+      { name: 'Problem Solving' },
+      { name: 'Prioritization' },
+      { name: 'Fast Learner' },
+    ],
+  },
 ]

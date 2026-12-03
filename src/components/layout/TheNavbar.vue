@@ -2,13 +2,14 @@
 import { ref } from 'vue'
 import { useDarkMode } from '@/composables/useDarkMode'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { personalInfo } from '@/data/personal'
 
 const { isDark, toggleDark } = useDarkMode()
 const { activeSection, scrollTo } = useSmoothScroll()
 const isMobileMenuOpen = ref(false)
 
 const navLinks = [
-  { id: 'hero', label: '~' },
+  { id: 'hero', label: 'home' },
   { id: 'about', label: 'about' },
   { id: 'skills', label: 'skills' },
   { id: 'projects', label: 'projects' },
@@ -55,6 +56,18 @@ function handleNavClick(sectionId: string) {
           >
             {{ link.label }}
           </button>
+
+          <!-- Resume -->
+          <a
+            :href="personalInfo.resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 text-xs rounded transition-colors
+              dark:text-text-secondary dark:hover:text-terminal-green
+              text-light-text-secondary hover:text-light-green"
+          >
+            resume
+          </a>
 
           <!-- Theme toggle -->
           <button
@@ -135,6 +148,16 @@ function handleNavClick(sectionId: string) {
         >
           <span class="dark:text-terminal-green text-light-green mr-1">></span> {{ link.label }}
         </button>
+
+        <a
+          :href="personalInfo.resume"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full text-left px-3 py-2 text-sm rounded transition-colors
+            dark:text-text-secondary text-light-text-secondary"
+        >
+          <span class="dark:text-terminal-green text-light-green mr-1">></span> resume
+        </a>
       </div>
     </div>
   </nav>
